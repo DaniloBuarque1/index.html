@@ -8,7 +8,7 @@
 
 <title>Vigilância Sanitária</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 
 <style>
 
@@ -572,8 +572,8 @@ const supabaseUrl =
 const supabaseKey =
 'sb_publishable_HzMOWIavgpnFLdi8PgImzA_Z_VSGb1S'
 
-const supabase =
-window.supabase.createClient(
+const supabaseClient =
+supabase.createClient(
 supabaseUrl,
 supabaseKey
 )
@@ -600,12 +600,12 @@ document
 async function atualizarDashboard(){
 
 const { data: estabelecimentos } =
-await supabase
+await supabaseClient
 .from('estabelecimentos')
 .select('*')
 
 const { data: inspecoes } =
-await supabase
+await supabaseClient
 .from('inspecoes')
 .select('*')
 
@@ -638,7 +638,7 @@ async e=>{
 
 e.preventDefault()
 
-await supabase
+await supabaseClient
 .from('estabelecimentos')
 .insert([{
 
@@ -661,7 +661,7 @@ atualizarDashboard()
 async function carregarEstabelecimentos(){
 
 const { data } =
-await supabase
+await supabaseClient
 .from('estabelecimentos')
 .select('*')
 
@@ -737,7 +737,7 @@ async function excluirEstabelecimento(id){
 
 if(confirm('Excluir estabelecimento?')){
 
-await supabase
+await supabaseClient
 .from('estabelecimentos')
 .delete()
 .eq('id',id)
@@ -767,7 +767,7 @@ async e=>{
 
 e.preventDefault()
 
-await supabase
+await supabaseClient
 .from('inspecoes')
 .insert([{
 
@@ -806,7 +806,7 @@ atualizarDashboard()
 async function carregarInspecoes(){
 
 const { data } =
-await supabase
+await supabaseClient
 .from('inspecoes')
 .select('*')
 
@@ -857,7 +857,7 @@ async e=>{
 
 e.preventDefault()
 
-await supabase
+await supabaseClient
 .from('denuncias')
 .insert([{
 
@@ -891,7 +891,7 @@ carregarDenuncias()
 async function carregarDenuncias(){
 
 const { data } =
-await supabase
+await supabaseClient
 .from('denuncias')
 .select('*')
 
@@ -924,7 +924,7 @@ listaDenuncias.innerHTML += `
 async function carregarAcompanhamento(){
 
 const { data } =
-await supabase
+await supabaseClient
 .from('inspecoes')
 .select('*')
 
